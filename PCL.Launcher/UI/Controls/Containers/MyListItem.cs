@@ -105,7 +105,9 @@ public partial class MyListItem : Grid, IMyRadio
         AvaloniaProperty.Register<MyListItem, double>(nameof(FontSize), 14d);
 
     public static readonly StyledProperty<string> InfoProperty =
-        AvaloniaProperty.Register<MyListItem, string>(nameof(Info), string.Empty);
+        AvaloniaProperty.Register<MyListItem, string>(
+            nameof(Info), string.Empty,
+            coerce: static (_, value) => (value ?? string.Empty).Replace("\r", "").Replace("\n", ""));
 
     public static readonly StyledProperty<string> LogoProperty =
         AvaloniaProperty.Register<MyListItem, string>(nameof(Logo), string.Empty);
@@ -210,7 +212,7 @@ public partial class MyListItem : Grid, IMyRadio
         {
             if (Info == value)
                 return;
-            SetValue(InfoProperty, (value ?? string.Empty).Replace("\r", "").Replace("\n", ""));
+            SetValue(InfoProperty, value);
         }
     }
 
