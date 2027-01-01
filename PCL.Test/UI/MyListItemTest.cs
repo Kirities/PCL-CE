@@ -11,9 +11,12 @@ public sealed class MyListItemTest
 {
     [TestMethod]
     [DataRow("Fabric 1.21", "Fabric 1.21")]
-    [DataRow("First\r\nSecond", "FirstSecond")]
-    [DataRow("First\nSecond", "FirstSecond")]
-    [DataRow("First\rSecond", "FirstSecond")]
+    [DataRow("First\r\nSecond", "First Second")]
+    [DataRow("First\nSecond", "First Second")]
+    [DataRow("First\rSecond", "First Second")]
+    [DataRow("First \n Second", "First Second")]
+    [DataRow("First\r\n\r\nSecond", "First Second")]
+    [DataRow("一起探索\n方块世界", "一起探索 方块世界")]
     [DataRow("\r\n", "")]
     public Task DirectAndBoundInfoUseSingleLineText(string description, string expected)
     {
@@ -54,7 +57,7 @@ public sealed class MyListItemTest
                 return item.pathLogo.Bounds.Size;
             }
 
-            var singleLine = MeasureLogo("FirstSecond");
+            var singleLine = MeasureLogo("First Second");
             var twoLines = MeasureLogo("First\nSecond");
             Assert.IsTrue(singleLine.Height > 0);
             Assert.AreEqual(singleLine, twoLines);

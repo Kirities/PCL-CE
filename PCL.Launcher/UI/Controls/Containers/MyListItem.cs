@@ -107,7 +107,16 @@ public partial class MyListItem : Grid, IMyRadio
     public static readonly StyledProperty<string> InfoProperty =
         AvaloniaProperty.Register<MyListItem, string>(
             nameof(Info), string.Empty,
-            coerce: static (_, value) => (value ?? string.Empty).Replace("\r", "").Replace("\n", ""));
+            coerce: static (_, value) => NormalizeInfo(value));
+
+    private static string NormalizeInfo(string? value)
+    {
+        if (string.IsNullOrEmpty(value)) return string.Empty;
+        if (!value.AsSpan().ContainsAny('\r', '\n')) return value;
+
+        return string.Join(' ', value.Split(['\r', '\n'],
+            StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
+    }
 
     public static readonly StyledProperty<string> LogoProperty =
         AvaloniaProperty.Register<MyListItem, string>(nameof(Logo), string.Empty);
